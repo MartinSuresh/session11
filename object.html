@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <form>
+      <div>
+        <label for="1st">Enter the first Number</label>
+        <input type="text" name="text1" id="1st" />
+      </div>
+
+      <div>
+        <label for="2nd">Enter the second Number</label>
+        <input type="text" name="text2" id="2nd" />
+      </div>
+
+      <div>
+        <button type="button" onclick="add()">Add</button>
+        <button type="button" onclick="sub()">Sub</button>
+
+        <div id="output"> The output is c</div>
+      </div>
+    </form>
+    <script>
+
+      function add() {
+        let a=parseInt(document.getElementById("1st").value);
+        let b=parseInt(document.getElementById("2nd").value);
+
+        document.getElementById("output").innerHTML=a+b;
+
+      }
+
+      function sub() {
+        let a=parseInt(document.getElementById("1st").value);
+        let b=parseInt(document.getElementById("2nd").value);
+
+        document.getElementById("output").innerHTML=a-b;
+
+      }
+      
+    </script>
+  </body>
+</html>

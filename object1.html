@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>For Loop</title>
+    <style>
+      table {
+        width: 60%;
+        border-collapse: collapse;
+        margin: 20px auto;
+      }
+      th,
+      td {
+        border: 1px solid black;
+        padding: 10px;
+        text-align: center;
+      }
+      th {
+        background-color: lightblue;
+      }
+    </style>
+  </head>
+  <body>
+    <table id="ref">
+      <tr>
+        <th>Id</th>
+        <th>Name</th>
+        <th>Course</th>
+      </tr>
+    </table>
+    <script>
+      let student = [
+        { id: 1, name: "Martin", course: "HTML" },
+        { id: 2, name: "Suresh", course: "CSS" },
+        { id: 3, name: "Ajay", course: "Javascript" }
+      ];
+
+      let table = document.getElementById("ref");
+
+      for (let i = 0; i < student.length; i++) {
+        let row = `<tr>
+            <td>${student[i].id}</td>
+            <td>${student[i].name}</td>
+            <td>${student[i].course}</td>
+            </tr>`;
+
+        table.innerHTML += row;
+      }
+    </script>
+  </body>
+</html>

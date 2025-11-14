@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dynamic Employee Cards</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f7fa;
+      padding: 20px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+
+    /* Form styling */
+    .form-container {
+      background-color: #fff;
+      width: 400px;
+      margin: 0 auto;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      margin: 6px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      width: 100%;
+      background-color: #0077cc;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 5px;
+    }
+
+    button:hover {
+      background-color: #005fa3;
+    }
+
+    /* Cards layout */
+    .card-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .card {
+      background-color: white;
+      border: 1px solid #ddd;
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      width: 220px;
+      padding: 15px;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+    }
+
+    .card h3 {
+      margin: 10px 0;
+      color: #0077cc;
+    }
+
+    .card p {
+      margin: 6px 0;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Employee Registration Form</h2>
+
+  <div class="form-container">
+    <input type="text" id="empId" placeholder="Enter Employee ID">
+    <input type="text" id="empName" placeholder="Enter Employee Name">
+    <input type="text" id="empDept" placeholder="Enter Department">
+    <input type="number" id="empSalary" placeholder="Enter Salary">
+    <button onclick="addEmployee()">Add Employee</button>
+  </div>
+
+  <h2>Employee List (Card View)</h2>
+
+  <div class="card-container" id="employeeCards"></div>
+
+  <script>
+    // 🔹 Step 1: Initial array of employees
+    let employees = [
+      { id: 101, name: "Martin", department: "IT", salary: 50000 },
+      { id: 102, name: "Suresh", department: "Finance", salary: 60000 }
+    ];
+
+    // 🔹 Step 2: Function to display all employees
+    function displayEmployees() {
+      let container = document.getElementById("employeeCards");
+      container.innerHTML = ""; // clear old cards
+
+      for (let i = 0; i < employees.length; i++) {
+        let card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <h3>${employees[i].name}</h3>
+          <p><strong>ID:</strong> ${employees[i].id}</p>
+          <p><strong>Department:</strong> ${employees[i].department}</p>
+          <p><strong>Salary:</strong> ₹${employees[i].salary}</p>
+        `;
+        container.appendChild(card);
+      }
+    }
+
+    // 🔹 Step 3: Function to add a new employee
+    function addEmployee() {
+      // Read input values
+      let id = document.getElementById("empId").value;
+      let name = document.getElementById("empName").value;
+      let dept = document.getElementById("empDept").value;
+      let salary = document.getElementById("empSalary").value;
+
+      // Basic validation
+      if (id === "" || name === "" || dept === "" || salary === "") {
+        alert("⚠️ Please fill all fields!");
+        return;
+      }
+
+      // Add to array
+      employees.push({
+        id: parseInt(id),
+        name: name,
+        department: dept,
+        salary: parseInt(salary)
+      });
+
+      // Clear form fields
+      document.getElementById("empId").value = "";
+      document.getElementById("empName").value = "";
+      document.getElementById("empDept").value = "";
+      document.getElementById("empSalary").value = "";
+
+      // Refresh display
+      displayEmployees();
+    }
+
+    // 🔹 Step 4: Show initial employees when page loads
+    displayEmployees();
+  </script>
+
+</body>
+</html>
